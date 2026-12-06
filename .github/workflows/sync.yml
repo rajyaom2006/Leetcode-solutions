@@ -9,7 +9,8 @@ jobs:
     steps:
       - name: Clone and patch synchronizer
         run: |
-          git clone https://github.com /tmp/sync
+          REPO="dos-m0nk3y/LeetCode-Synchronizer"
+          git clone "https://github.com{REPO}.git" /tmp/sync
           sed -i "s/submission\['language'\]/submission['language'].lower()/g" /tmp/sync/main.py
           pip install requests GitPython
 
