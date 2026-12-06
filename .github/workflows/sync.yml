@@ -1,4 +1,4 @@
-name: Sync Leetcode
+name: Sync Past LeetCode Solutions
 
 on:
   workflow_dispatch:
@@ -6,13 +6,19 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Sync
-        uses: joshcai/leetcode-sync@v1.5
-        with:
-          github-token: ${{ github.token }}
-          leetcode-csrf-token: ${{ secrets.LEETCODE_CSRF_TOKEN }}
-          leetcode-session: ${{ secrets.LEETCODE_SESSION }}
-          destination-folder: .
+      - name: Clone and patch synchronizer
+        run: |
+          git clone https://github.com /tmp/sync
+          sed -i 's/"java":/"Java":/g' /tmp/sync/main.py
+          pip install requests GitPython
+
+      - name: Run patched synchronizer
+        env:
+          INPUT_GITHUB_TOKEN: ${{ github.token }}
+          INPUT_LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
+          INPUT_LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python /tmp/sync/main.py
+
 
