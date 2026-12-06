@@ -10,7 +10,7 @@ jobs:
       - name: Clone and patch synchronizer
         run: |
           git clone https://github.com /tmp/sync
-          sed -i 's/"java":/"Java":/g' /tmp/sync/main.py
+          sed -i "s/submission\['language'\]/submission['language'].lower()/g" /tmp/sync/main.py
           pip install requests GitPython
 
       - name: Run patched synchronizer
@@ -20,5 +20,6 @@ jobs:
           INPUT_LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: python /tmp/sync/main.py
+
 
 
