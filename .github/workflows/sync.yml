@@ -17,11 +17,12 @@ jobs:
         with:
           repository: dos-m0nk3y/LeetCode-Synchronizer
           ref: v1.1.0
-          path: ../sync-tool
+          path: sync-tool
 
-      - name: Patch language case and install dependencies
+      - name: Move, patch, and install dependencies
         run: |
-          sed -i "s/submission\['language'\]/submission['language'].lower()/g" ../sync-tool/main.py
+          mv sync-tool /tmp/sync-tool
+          sed -i "s/submission\['language'\]/submission['language'].lower()/g" /tmp/sync-tool/main.py
           pip install requests GitPython
 
       - name: Run patched synchronizer
@@ -30,7 +31,7 @@ jobs:
           INPUT_LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
           INPUT_LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python ../sync-tool/main.py
+        run: python /tmp/sync-tool/main.py
 
 
 
