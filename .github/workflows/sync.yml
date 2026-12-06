@@ -7,11 +7,16 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Clone and patch synchronizer
+      - name: Checkout synchronizer
+        uses: actions/checkout@v4
+        with:
+          repository: dos-m0nk3y/LeetCode-Synchronizer
+          ref: v1.1.0
+          path: sync-tool
+
+      - name: Patch language case and install dependencies
         run: |
-          REPO="dos-m0nk3y/LeetCode-Synchronizer"
-          git clone "https://github.com{REPO}.git" /tmp/sync
-          sed -i "s/submission\['language'\]/submission['language'].lower()/g" /tmp/sync/main.py
+          sed -i "s/submission\['language'\]/submission['language'].lower()/g" sync-tool/main.py
           pip install requests GitPython
 
       - name: Run patched synchronizer
@@ -20,7 +25,8 @@ jobs:
           INPUT_LEETCODE_SESSION: ${{ secrets.LEETCODE_SESSION }}
           INPUT_LEETCODE_CSRF_TOKEN: ${{ secrets.LEETCODE_CSRF_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: python /tmp/sync/main.py
+        run: python sync-tool/main.py
+
 
 
 
