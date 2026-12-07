@@ -6,7 +6,6 @@ class Solution {
         Map<Integer, Integer> inDegree = new HashMap<>();
         Map<Integer, Integer> outDegree = new HashMap<>();
 
-        // 1. Build graph and count degrees
         for (int[] pair : pairs) {
             int u = pair[0], v = pair[1];
             adj.computeIfAbsent(u, k -> new ArrayDeque<>()).add(v);
@@ -14,7 +13,6 @@ class Solution {
             inDegree.put(v, inDegree.getOrDefault(v, 0) + 1);
         }
 
-        // 2. Find the starting node of the Eulerian path
         int startNode = pairs[0][0];
         for (int node : outDegree.keySet()) {
             if (outDegree.get(node) - inDegree.getOrDefault(node, 0) == 1) {
@@ -23,7 +21,6 @@ class Solution {
             }
         }
 
-        // 3. Hierholzer's Algorithm (Iterative DFS)
         Deque<Integer> stack = new ArrayDeque<>();
         List<Integer> path = new ArrayList<>();
         stack.push(startNode);
@@ -37,8 +34,6 @@ class Solution {
                 path.add(stack.pop());
             }
         }
-
-        // 4. Reverse post-order path and construct result pairs
         Collections.reverse(path);
         int[][] result = new int[pairs.length][2];
         for (int i = 0; i < pairs.length; i++) {
